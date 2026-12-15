@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="ticketsort-token" content="__TOKEN__">
+  <title>ticketsort</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>ticketsort</h1>
+      <p class="tagline">Sort cinema ticket codes into movie groups.</p>
+    </div>
+  </header>
+
+  <main class="wrap grid">
+    <div id="global-error" class="banner" role="alert" hidden></div>
+
+    <section class="card" aria-labelledby="movie-heading">
+      <h2 id="movie-heading">Add a movie</h2>
+      <p class="hint">The movie code is the start of its ticket codes, for example AVT for AVT-0001.</p>
+      <form id="movie-form" class="stack" novalidate>
+        <label>
+          Movie code
+          <input id="movie-code" class="code-input" name="code" type="text" maxlength="10" autocomplete="off" placeholder="AVT" required>
+        </label>
+        <label>
+          Title
+          <input id="movie-title" name="title" type="text" maxlength="100" autocomplete="off" placeholder="Avatar" required>
+        </label>
+        <button type="submit" class="btn primary">Add movie</button>
+        <p id="movie-message" class="message" hidden></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="ticket-heading">
+      <h2 id="ticket-heading">Add a ticket</h2>
+      <p class="hint">Letters, digits and hyphens, up to 30 characters.</p>
+      <form id="ticket-form" class="stack" novalidate>
+        <label>
+          Ticket code
+          <input id="ticket-code" class="code-input" name="code" type="text" maxlength="30" autocomplete="off" placeholder="AVT-0001" required>
+        </label>
+        <button type="submit" class="btn primary">Add ticket</button>
+        <p id="ticket-message" class="message" hidden></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="import-heading">
+      <h2 id="import-heading">Import tickets</h2>
+      <p class="hint">One ticket code per line. Choose a text file or paste the codes. Duplicates are skipped.</p>
+      <form id="import-form" class="stack" novalidate>
+        <label>
+          Text file (optional)
+          <input id="import-file" name="file" type="file" accept=".txt,text/plain">
+        </label>
+        <label>
+          Ticket codes
+          <textarea id="import-text" name="text" rows="6" spellcheck="false" placeholder="AVT-0002&#10;AVT-0003"></textarea>
+        </label>
+        <button type="submit" class="btn primary">Import tickets</button>
+        <p id="import-message" class="message" hidden></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="movies-heading">
+      <h2 id="movies-heading">Movies</h2>
+      <ul id="movie-list" class="movie-list"></ul>
+      <p id="movies-message" class="message" hidden></p>
+    </section>
+
+    <section class="card wide" aria-labelledby="sorted-heading">
+      <div class="section-head">
+        <h2 id="sorted-heading">Sorted tickets</h2>
+        <p id="ticket-total" class="hint"></p>
+      </div>
+      <div id="groups" class="groups"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

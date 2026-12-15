@@ -2,3 +2,20 @@
 
 - [boss] Started build: sort tickets for each movie; ticket codes start with the movie's code.
 - [planner] OK: docs/PLAN.md written (6 features, 7 tasks, stdlib only)
+- [coder] OK: T1-T7 done, CLI in src/ticketsort, venv in ticketsort/.venv (bin/)
+- [tester 1] FAIL: 86/88 pass, 2 edge cases (None passed as code/title). Fix round 1 -> coder
+- [coder 1] OK: _require_str added in core.py for None inputs
+- [tester 2] PASS: 88/88
+- [frontend] OK: web.py, static/, 'web' command added (port 8771)
+- [tester 3] FAIL: 225/226; 1 failure in storage.save_store os.replace (WinError 5) -> coder
+- [coder 2] OK: os.replace retry added in storage.py
+- [tester 4] PASS: 226/226 (two runs)
+- [reviewer 1] CHANGES REQUESTED: 1 must-fix (web.py/static: oversized paste import gives connection reset, no 413 message) -> frontend
+- [frontend 2] OK: oversized import fixed (app.js size check, web.py drains body)
+- [tester 5] PASS: 230/230 (two runs), regression test for 1 MB POST added
+- [reviewer 2] CHANGES REQUESTED: 1 must-fix (other: non-UTF-8 store gives traceback) -> coder. Review rounds exhausted after this fix.
+- [coder 3] OK: UnicodeDecodeError -> TicketSortError in storage.load_store
+- [tester 6] PASS: 233/233 (two runs), non-UTF-8 store tests added
+- [boss] Review rounds exhausted (2/2); last review fix tested but not re-reviewed
+- [docs-writer] OK: README.md, CHANGELOG.md
+- [boss] Run finished.

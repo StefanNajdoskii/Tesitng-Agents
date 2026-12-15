@@ -15,5 +15,8 @@ ticketsort = "ticketsort.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+ticketsort = ["static/*"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]

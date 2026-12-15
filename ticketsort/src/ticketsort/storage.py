@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -12,6 +13,8 @@ from ticketsort.errors import TicketSortError
 
 DEFAULT_STORE_NAME = "ticketsort-data.json"
 ENV_VAR = "TICKETSORT_DATA"
+REPLACE_ATTEMPTS = 10
+REPLACE_DELAY_SECONDS = 0.1
 
 
 def empty_store() -> dict[str, Any]:
@@ -51,12 +54,29 @@ def load_store(path: Path) -> dict[str, Any]:
         text = path.read_text(encoding="utf-8")
     except OSError as exc:
         raise TicketSortError(f"could not read store file {path}: {exc.strerror or exc}") from exc
+    except UnicodeDecodeError as exc:
+        raise TicketSortError(f"store file is corrupt: {path} (not valid UTF-8)") from exc
     try:
         data = json.loads(text)
     except json.JSONDecodeError as exc:
         raise TicketSortError(f"store file is corrupt: {path} ({exc})") from exc
     _check_shape(data)
     return data
+
+
+def _replace_with_retry(src: str, dst: Path) -> None:
+    """Call os.replace, retrying briefly on PermissionError (Windows can lock the target for a moment).
+
+    Raises the last PermissionError if every attempt fails.
+    """
+    for attempt in range(1, REPLACE_ATTEMPTS + 1):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if attempt == REPLACE_ATTEMPTS:
+                raise
+            time.sleep(REPLACE_DELAY_SECONDS)
 
 
 def save_store(path: Path, data: dict[str, Any]) -> None:
@@ -71,7 +91,7 @@ def save_store(path: Path, data: dict[str, Any]) -> None:
             handle.write(text)
             handle.flush()
             os.fsync(handle.fileno())
-        os.replace(tmp_name, path)
+        _replace_with_retry(tmp_name, path)
         tmp_name = None
     except OSError as exc:
         raise TicketSortError(f"could not write store file {path}: {exc.strerror or exc}") from exc
