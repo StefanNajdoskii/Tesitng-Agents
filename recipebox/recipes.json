@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "name": "Market",
+      "servings": 1,
+      "ingredients": [
+        {
+          "name": "kafe",
+          "quantity": 1,
+          "unit": ""
+        },
+        {
+          "name": "sok",
+          "quantity": 3,
+          "unit": ""
+        },
+        {
+          "name": "voda",
+          "quantity": 1,
+          "unit": ""
+        },
+        {
+          "name": "pilesko",
+          "quantity": 1,
+          "unit": ""
+        }
+      ],
+      "notes": ""
+    }
+  ]
+}

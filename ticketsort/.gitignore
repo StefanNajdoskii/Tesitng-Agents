@@ -1,0 +1,4 @@
+.venv/
+ticketsort-data.json
+__pycache__/
+*.egg-info/
