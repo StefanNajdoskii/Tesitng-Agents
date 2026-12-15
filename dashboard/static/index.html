@@ -13,7 +13,13 @@
     <main class="main">
       <header class="topbar">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="orb" role="img" aria-label="Agent Team avatar">
+            <svg class="orb-noise" aria-hidden="true" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><filter id="orb-noise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="100%" height="100%" filter="url(#orb-noise)"/></svg>
+            <svg class="orb-noise" aria-hidden="true" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><filter id="orb-grain" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="3.2" numOctaves="1" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs><rect width="100%" height="100%" filter="url(#orb-grain)"/></svg>
+            <span class="orb-shine" aria-hidden="true"></span>
+            <span class="orb-shade" aria-hidden="true"></span>
+            <span class="orb-eyes" aria-hidden="true"><i></i><i></i></span>
+          </span>
           <span class="brand-name">Agent Team</span>
           <span id="project-path" class="path"></span>
         </div>

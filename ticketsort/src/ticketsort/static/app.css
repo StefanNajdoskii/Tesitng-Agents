@@ -1,0 +1,400 @@
+/* ticketsort web page. Works from 400px wide up to desktop. No external fonts or images. */
+
+:root {
+  --bg: #f3f5fa;
+  --card: #ffffff;
+  --ink: #1d2433;
+  --muted: #5b6578;
+  --line: #dde2ee;
+  --accent: #3b5bdb;
+  --accent-ink: #ffffff;
+  --accent-soft: #e7ecfc;
+  --danger: #c92a2a;
+  --danger-soft: #fdecec;
+  --ok: #2b7a3d;
+  --ok-soft: #e6f4ea;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(20, 30, 60, 0.06), 0 4px 14px rgba(20, 30, 60, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ---------- header */
+
+.site-header {
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 18px 0 20px;
+  margin-bottom: 20px;
+}
+
+.tagline {
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* ---------- layout */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding-bottom: 40px;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  min-width: 0;
+}
+
+.card.wide {
+  grid-column: 1 / -1;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+}
+
+.section-head .hint {
+  margin-bottom: 0;
+}
+
+.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- forms */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--muted);
+  min-width: 0;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* 16px stops iOS from zooming in on focus */
+  font-weight: 400;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #c4cbda;
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+
+.code-input {
+  text-transform: uppercase;
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  text-transform: none;
+  color: #9aa3b5;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  text-transform: none;
+}
+
+input[type="file"] {
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 100%;
+}
+
+input:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid rgba(59, 91, 219, 0.35);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+/* ---------- buttons */
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  min-height: 42px;
+  align-self: flex-start;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: #3150c4;
+}
+
+.btn.danger {
+  background: #fff;
+  color: var(--danger);
+  border-color: #f0b8b8;
+}
+
+.btn.danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+.btn.small {
+  min-height: 34px;
+  padding: 6px 12px;
+  font-size: 0.88rem;
+}
+
+/* ---------- messages and banners */
+
+.message {
+  font-size: 0.95rem;
+  border-radius: 8px;
+  padding: 9px 12px;
+  overflow-wrap: anywhere;
+}
+
+.message.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.message.error {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.banner {
+  grid-column: 1 / -1;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #f0b8b8;
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- movie list */
+
+.movie-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.movie-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfcfe;
+}
+
+.movie-item .movie-title {
+  flex: 1 1 120px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.movie-item .btn {
+  margin-left: auto;
+}
+
+.code {
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+/* ---------- sorted groups */
+
+.groups {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1040px) {
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.group {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fbfcfe;
+  min-width: 0;
+}
+
+.group.unsorted {
+  border-left-color: #a3abbd;
+}
+
+.group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+
+.group-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+@media (max-width: 420px) {
+  .wrap {
+    padding: 0 12px;
+  }
+
+  .card {
+    padding: 14px;
+  }
+
+  .movie-item .btn {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

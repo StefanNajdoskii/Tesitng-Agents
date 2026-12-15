@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="api-token" content="__TOKEN__">
+  <title>cinemabook</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <h1>cinemabook</h1>
+    </div>
+    <p class="tagline">Seat booking for the cinema desk</p>
+  </header>
+
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>Movies</h2>
+        <form id="movie-form" class="form-inline" autocomplete="off">
+          <label class="sr-only" for="movie-title">Movie title</label>
+          <input id="movie-title" name="title" type="text" maxlength="100" placeholder="Movie title" required>
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+        <ul id="movie-list" class="plain-list"></ul>
+        <p id="movie-empty" class="empty">No movies yet.</p>
+      </section>
+
+      <section class="card">
+        <h2>New screening</h2>
+        <form id="screening-form" class="form-grid" autocomplete="off">
+          <label class="span-2">Movie
+            <select id="screening-movie" required></select>
+          </label>
+          <label>Date
+            <input id="screening-date" type="date" required>
+          </label>
+          <label>Time
+            <input id="screening-time" type="time" required>
+          </label>
+          <label>Rows (1-26)
+            <input id="screening-rows" type="number" min="1" max="26" value="5" required>
+          </label>
+          <label>Seats per row (1-50)
+            <input id="screening-seats" type="number" min="1" max="50" value="8" required>
+          </label>
+          <label>Adult price
+            <input id="price-adult" type="text" inputmode="decimal" value="10.00">
+          </label>
+          <label>Child price
+            <input id="price-child" type="text" inputmode="decimal" value="6.00">
+          </label>
+          <label>Student price
+            <input id="price-student" type="text" inputmode="decimal" value="8.00">
+          </label>
+          <div class="span-2">
+            <button type="submit" class="btn primary full">Add screening</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Screenings</h2>
+          <label class="filter">
+            <span class="sr-only">Filter by movie</span>
+            <select id="screening-filter"></select>
+          </label>
+        </div>
+        <ul id="screening-list" class="screening-list"></ul>
+        <p id="screening-empty" class="empty">No screenings yet.</p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="no-screening" class="card placeholder">
+        <h2>Pick a screening</h2>
+        <p>Add a movie and a screening on the left, then choose a screening to see its seat map.</p>
+      </div>
+
+      <div id="screening-view" hidden>
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="view-title"></h2>
+              <p id="view-sub" class="muted"></p>
+            </div>
+            <p id="view-free" class="badge"></p>
+          </div>
+
+          <div class="hall-wrap">
+            <div class="screen-bar">SCREEN</div>
+            <div id="seat-map" class="seat-map" role="grid" aria-label="Seat map"></div>
+          </div>
+          <div class="legend">
+            <span><i class="dot free"></i> Free</span>
+            <span><i class="dot selected"></i> Selected</span>
+            <span><i class="dot booked"></i> Booked</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Booking</h2>
+          <p id="selection-empty" class="empty">Click free seats on the map to select them.</p>
+          <ul id="selection-list" class="selection-list"></ul>
+          <form id="book-form" class="form-inline wrap" autocomplete="off">
+            <label class="sr-only" for="customer-name">Customer name</label>
+            <input id="customer-name" type="text" maxlength="100" placeholder="Customer name" required>
+            <span class="total">Total: <strong id="selection-total">0.00</strong></span>
+            <button type="submit" class="btn primary" id="book-btn">Book seats</button>
+            <button type="button" class="btn ghost" id="clear-btn">Clear</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Bookings</h2>
+          <ul id="booking-list" class="booking-list"></ul>
+          <p id="booking-empty" class="empty">No bookings yet.</p>
+        </section>
+
+        <section class="card">
+          <h2>Report</h2>
+          <div class="report">
+            <div class="stat"><span class="stat-label">Capacity</span><span id="r-capacity" class="stat-value">0</span></div>
+            <div class="stat"><span class="stat-label">Sold</span><span id="r-sold" class="stat-value">0</span></div>
+            <div class="stat"><span class="stat-label">Free</span><span id="r-free" class="stat-value">0</span></div>
+            <div class="stat accent"><span class="stat-label">Revenue</span><span id="r-revenue" class="stat-value">0.00</span></div>
+          </div>
+          <p id="r-types" class="muted"></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
